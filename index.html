@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Goal Keeper Store</title>
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; direction: rtl; text-align: right; }
         body { margin: 0; background-color: #f8f9fa; color: #333; padding-bottom: 90px; }
         
         header {
@@ -63,6 +63,8 @@
             padding: 8px 15px;
             outline: none;
             font-size: 0.95rem;
+            direction: rtl;
+            text-align: right;
         }
         .search-box button {
             background: #ff6600;
@@ -176,7 +178,7 @@
         .badge {
             position: absolute;
             top: 8px;
-            right: 8px;
+            left: 8px;
             background: #ff4757;
             color: white;
             font-size: 0.7rem;
@@ -197,7 +199,7 @@
         .card-title { font-size: 0.9rem; margin: 0 0 5px; font-weight: bold; color: #333; height: 40px; overflow: hidden; }
         .rating { color: #ffc107; font-size: 0.75rem; margin-bottom: 6px; }
         .card-price { color: #0b3d2c; font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
-        .card-price span { text-decoration: line-through; color: #888; font-size: 0.8rem; margin-right: 5px; }
+        .card-price span { text-decoration: line-through; color: #888; font-size: 0.8rem; margin-left: 5px; }
         
         .add-btn {
             background: #0b3d2c;
@@ -279,6 +281,8 @@
             border: 1px solid #ccc;
             border-radius: 8px;
             font-size: 0.9rem;
+            direction: rtl;
+            text-align: right;
         }
         .whatsapp-btn {
             background: #25D366;
@@ -320,7 +324,7 @@
 
 <div class="hero">
     <h2>مستلزمات كرة القدم وحراس المرمى الاحترافية</h2>
-    <p>أفضل المعدات المستخرجة من أحدث كتالوجات أمازون الرياضية.</p>
+    <p>أفضل المعدات الرياضية بأعلى جودة وتوصيل سريع.</p>
     <button class="hero-btn" onclick="window.scrollTo({top: 500, behavior: 'smooth'});">تسوق الآن</button>
 </div>
 
@@ -358,7 +362,7 @@
             <button class="close-btn" onclick="toggleCart()">×</button>
         </div>
         <div id="cart-items"></div>
-        <h4 id="total-price" style="text-align: left; color: #0b3d2c;">الإجمالي: 0 ج.م</h4>
+        <h4 id="total-price" style="text-align: right; color: #0b3d2c;">الإجمالي: 0 ج.م</h4>
         
         <div class="customer-info">
             <input type="text" id="cust-name" placeholder="اسم العميل بالكامل" required>
@@ -374,22 +378,22 @@
     const WHATSAPP_NUMBER = "201062962959"; 
 
     const products = [
-        // ========== الكرات (مرتبطة بصور أمازون الفعلية) ==========
+        // الكرات
         { id: 1, name: "كرة مباريات رسمية أمازون برو", price: 189, oldPrice: 229, category: "balls", badge: "خصم 17%", rating: "⭐⭐⭐⭐⭐ (312)", img: "https://m.media-amazon.com/images/I/719wYwkwNvL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 2, name: "كرة تدريب أمازون الأساسية", price: 79, oldPrice: null, category: "balls", badge: "", rating: "⭐⭐⭐⭐⭐ (540)", img: "https://m.media-amazon.com/images/I/81pvx4ikQ7L._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 3, name: "كرة صالات Futsal احترافية", price: 99, oldPrice: null, category: "balls", badge: "", rating: "⭐⭐⭐⭐⭐ (120)", img: "https://m.media-amazon.com/images/I/61mHqQ7zTOL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
 
-        // ========== القمصان والملابس ==========
+        // الملابس
         { id: 4, name: "قميص نادي الأساسي 2025", price: 249, oldPrice: null, category: "clothes", badge: "الأكثر مبيعاً", rating: "⭐⭐⭐⭐⭐ (410)", img: "https://m.media-amazon.com/images/I/41ZFSw-cevL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 5, name: "طقم تدريب كامل (قميص + شورت)", price: 149, oldPrice: 179, category: "clothes", badge: "خصم 17%", rating: "⭐⭐⭐⭐⭐ (205)", img: "https://m.media-amazon.com/images/I/81845o4yezL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 6, name: "قميص حارس مرمى طويل الأكمام", price: 199, oldPrice: 240, category: "clothes", badge: "خصم", rating: "⭐⭐⭐⭐⭐ (160)", img: "https://m.media-amazon.com/images/I/71MNiZBW5WL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
 
-        // ========== أحذية كرة القدم ==========
+        // الأحذية
         { id: 7, name: "حذاء كرة قدم ستارز (Turf) برو", price: 650, oldPrice: 750, category: "shoes", badge: "خصم", rating: "⭐⭐⭐⭐⭐ (180)", img: "https://m.media-amazon.com/images/I/81ZsOtsZFTL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 8, name: "حذاء نجيل طبيعي (Firm Ground)", price: 790, oldPrice: null, category: "shoes", badge: "جديد", rating: "⭐⭐⭐⭐⭐ (140)", img: "https://m.media-amazon.com/images/I/51w8SjbUmZL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 9, name: "حذاء صالات داخلي (Indoor)", price: 420, oldPrice: 490, category: "shoes", badge: "خصم", rating: "⭐⭐⭐⭐⭐ (95)", img: "https://m.media-amazon.com/images/I/71Ib9iz0WQL._AC_SX444_SY639_FMwebp_QL65_.jpg" },
 
-        // ========== قفازات الحراس ==========
+        // قفازات الحراس
         { id: 10, name: "قفاز حارس مرمى احترافي مع حماية", price: 380, oldPrice: 450, category: "gloves", badge: "مميز", rating: "⭐⭐⭐⭐⭐ (230)", img: "https://m.media-amazon.com/images/I/416uibZ-w4L._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 11, name: "قفاز حراس تدريب متين", price: 250, oldPrice: null, category: "gloves", badge: "", rating: "⭐⭐⭐⭐ (90)", img: "https://m.media-amazon.com/images/I/81hitHje+4L._AC_SX444_SY639_FMwebp_QL65_.jpg" },
         { id: 12, name: "قفاز حارس مرمى برو لايتكس", price: 420, oldPrice: 490, category: "gloves", badge: "خصم", rating: "⭐⭐⭐⭐⭐ (175)", img: "https://m.media-amazon.com/images/I/61LV0HY7DkL._AC_SX444_SY639_FMwebp_QL65_.jpg" }
